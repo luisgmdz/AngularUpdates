@@ -2,6 +2,37 @@
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.2.0.
 
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js**: Version 20.11.1 or higher
+- **npm**: Version 10.5.1 or higher
+- **TypeScript**: Version 5.8 or higher
+
+You can check your current versions by running:
+
+```bash
+node --version
+npm --version
+```
+
+If you need to install or update Node.js, visit the [official Node.js download page](https://nodejs.org/).
+
+## Installation
+
+Install the project dependencies:
+
+```bash
+npm install
+```
+
+or
+
+```bash
+npm i
+```
+
 ## Development server
 
 To start a local development server, run:
