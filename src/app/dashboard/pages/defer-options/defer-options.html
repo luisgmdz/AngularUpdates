@@ -1,0 +1,103 @@
+<app-title title="Defer Triggers" withShadow/>
+
+<section>
+    <h1 class="text xl">
+        Interacciones
+    </h1>
+    <hr>
+    @defer (on interaction) {
+        <app-heavy-loaders-fast cssClass="bg-blue-400 h-20">
+            <span>On interaction</span>
+        </app-heavy-loaders-fast>
+    } @placeholder {
+        <div class="w-full h-20 bg-purple-200"
+        >Click en el div para cargar el componente...</div>
+    } @error {
+        <p>Error al cargar el componente</p>
+    }
+
+</section>
+
+
+<section>
+    <hr>
+
+    <button 
+    #btnInteraction
+    class="p-2 bg-blue-400 hover:bg-blue-600 
+    transition-all rounded-md text-white 
+    cursor-pointer my-2">
+        Click me!
+    </button>
+    @defer (on interaction(btnInteraction)) {
+        <app-heavy-loaders-fast cssClass="bg-blue-400 h-20">
+            <span>On interaction</span>
+        </app-heavy-loaders-fast>
+    } @placeholder {
+        <div class="w-full h-20 bg-purple-200"
+        >Click en el div para cargar el componente...</div>
+    } @error {
+        <p>Error al cargar el componente</p>
+    }
+
+</section>
+
+<section>
+    <hr>
+    <!-- @defer (on hover(btnInteraction)) { -->
+    @defer (on hover()) {
+        <app-heavy-loaders-fast cssClass="bg-blue-400 h-20">
+            <span>On interaction</span>
+        </app-heavy-loaders-fast>
+    } @placeholder {
+        <div class="w-full h-20 bg-purple-200"
+        >Click en el div para cargar el componente...</div>
+    } @error {
+        <p>Error al cargar el componente</p>
+    }
+
+</section>
+
+<section>
+    <hr class="my-2">
+    @defer (on immediate()) {
+        <app-heavy-loaders-fast cssClass="bg-blue-400 h-20">
+            <span>On interaction</span>
+        </app-heavy-loaders-fast>
+    } @placeholder {
+        <div class="w-full h-20 bg-purple-200"
+        >Click en el div para cargar el componente...</div>
+    } @error {
+        <p>Error al cargar el componente</p>
+    }
+</section>
+
+<section>
+    <hr class="my-2">
+    @defer (on timer(2000)) {
+        <app-heavy-loaders-fast cssClass="bg-green-300 h-20">
+            <span>On interaction</span>
+        </app-heavy-loaders-fast>
+    } @placeholder {
+        <div class="w-full h-20 bg-purple-200"
+        >Click en el div para cargar el componente...</div>
+    } @error {
+        <p>Error al cargar el componente</p>
+    }
+</section>
+
+<section>
+    <hr class="my-2">
+    <!-- Hover es cuando el usuario esta interactuando con la pagina -->
+    <!-- Prefetch es cuando el componente se carga antes de que el usuario lo necesite -->
+    @defer (on hover(); prefetch on idle()) {
+        <app-heavy-loaders-fast cssClass="bg-green-300 h-20">
+            <span>On hover , idle</span>
+        </app-heavy-loaders-fast>
+    } @placeholder {
+        <div class="w-full h-20 bg-purple-200"
+        >Click en el div para cargar el componente...</div>
+    } @error {
+        <p>Error al cargar el componente</p>
+    }
+</section>

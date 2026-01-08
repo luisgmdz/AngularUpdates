@@ -1,0 +1,22 @@
+<app-title title="Drivers list" />
+
+<section class="overflow-y-scroll h-[calc(100vh-100px)]">
+   <!--  @if(!driverService.drivers()){
+        <p>No hay drivers...</p>
+    } -->
+    <ul>
+        @for(driver of driverService.drivers(); track $index){
+        <li class="flex items-center my-2 cursor-pointer bg-gray-200 hover:bg-gray-400 p-2 rounded-md transition-all">
+            <img [src]="driver.headshot_url" [alt]="driver.full_name" width="100" height="100"
+                class="w-10 h-10 rounded-full">
+            <a [routerLink]="['/dashboard/user', driver.driver_number]" class="mx-5 hover:underline">
+                {{ driver.full_name }} {{driver.last_name}} - {{driver.name_acronym}}
+                <p>Driver number: {{ driver.driver_number }}</p>
+                <p>Team: {{ driver.team_name }}</p>
+            </a>
+        </li>
+        } @empty {
+            <p>Cargando drivers...</p>
+        }
+    </ul>
+</section>

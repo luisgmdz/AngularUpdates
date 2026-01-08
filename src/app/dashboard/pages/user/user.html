@@ -1,0 +1,29 @@
+<app-title [title]="titleLabel()" />
+
+<section>
+    @if(driver()){
+    <div class="
+    bg-neutral-primary-soft block max-w-sm rounded-base shadow-xs rounded-15px
+    " [style.background-color]="'#'+driver()?.team_colour">
+
+        <div class="w-full h-full flex items-center justify-center bg-white" style="height: 150px;">
+            <img class="rounded-t-base h-full  " [srcset]="driver()?.headshot_url" [alt]="driver()?.full_name" />
+        </div>
+
+        <div class="p-6 text-center text-white gap-2">
+
+            <div class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading">Name: {{ driver()?.full_name }}
+            </div>
+            <div class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading">Last name: {{ driver()?.last_name
+                }}</div>
+            <div class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading">Driver number: {{
+                driver()?.driver_number }}</div>
+            <div class="mt-3 mb-6 text-2xl font-semibold tracking-tight text-heading">Team: {{ driver()?.team_name }}
+            </div>
+
+        </div>
+    </div>
+    } @else {
+    <p>Cargando información del driver...</p>
+    }
+</section>
